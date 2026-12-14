@@ -1,0 +1,7 @@
+framework: [terraform]
+# Only these checks are skipped, each on purpose. Everything else must pass.
+skip-check:
+  - CKV_AWS_158   # Flow-log group KMS: CloudWatch encrypts logs by default; a CMK adds cost and key management
+  - CKV_AWS_338   # Log retention >= 1 year: retention is a variable; 30 days keeps flow-log cost down
+  - CKV_AWS_144   # S3 cross-region replication: a DR/cost decision per bucket, not a module default
+  - CKV2_AWS_62   # S3 event notifications: only some workloads need them

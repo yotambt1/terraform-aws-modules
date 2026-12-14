@@ -19,7 +19,7 @@ run "trust_is_scoped_to_repo_and_branch" {
     error_message = "default should only trust main of this repo"
   }
   assert {
-    condition = jsondecode(aws_iam_role.this.assume_role_policy).Statement[0].Condition.StringEquals["token.actions.githubusercontent.com:aud"] == "sts.amazonaws.com"
+    condition     = jsondecode(aws_iam_role.this.assume_role_policy).Statement[0].Condition.StringEquals["token.actions.githubusercontent.com:aud"] == "sts.amazonaws.com"
     error_message = "audience must be sts.amazonaws.com"
   }
 }
@@ -31,10 +31,7 @@ run "environments_and_tags" {
   }
 
   assert {
-    condition = output.allowed_subjects == [
-      "repo:yotambt1/eks-gitops-platform:environment:production",
-      "repo:yotambt1/eks-gitops-platform:ref:refs/tags/v*",
-    ]
+    condition     = output.allowed_subjects == ["repo:yotambt1/eks-gitops-platform:environment:production", "repo:yotambt1/eks-gitops-platform:ref:refs/tags/v*"]
     error_message = "environment and tag subjects are built wrong"
   }
 }
